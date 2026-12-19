@@ -1,0 +1,29 @@
+Local Python functional model | synthetic practice data
+Equation: Y = (NOT reset) AND enable AND input_a AND input_b
+T01 | R E A B=0000 | expected=0 | observed=0 | PASS
+T02 | R E A B=0001 | expected=0 | observed=0 | PASS
+T03 | R E A B=0010 | expected=0 | observed=0 | PASS
+T04 | R E A B=0011 | expected=0 | observed=0 | PASS
+T05 | R E A B=0100 | expected=0 | observed=0 | PASS
+T06 | R E A B=0101 | expected=0 | observed=0 | PASS
+T07 | R E A B=0110 | expected=0 | observed=0 | PASS
+T08 | R E A B=0111 | expected=1 | observed=1 | PASS
+T09 | R E A B=1000 | expected=0 | observed=0 | PASS
+T10 | R E A B=1001 | expected=0 | observed=0 | PASS
+T11 | R E A B=1010 | expected=0 | observed=0 | PASS
+T12 | R E A B=1011 | expected=0 | observed=0 | PASS
+T13 | R E A B=1100 | expected=0 | observed=0 | PASS
+T14 | R E A B=1101 | expected=0 | observed=0 | PASS
+T15 | R E A B=1110 | expected=0 | observed=0 | PASS
+T16 | R E A B=1111 | expected=0 | observed=0 | PASS
+
+Template-based validation checks:
+validation T01 | Normal input (source T08) | expected=1 | observed=1 | PASS
+validation T02 | Missing or empty input (synthetic S01) | expected=MISSING_INPUT: input_a | observed=MISSING_INPUT: input_a | PASS
+validation T03 | Constraint violation (synthetic S02) | expected=INVALID_INPUT: input_a=2 | observed=INVALID_INPUT: input_a=2 | PASS
+validation T04 | Reset priority (source T16) | expected=0 | observed=0 | PASS
+validation T05 | Disabled controller (source T04) | expected=0 | observed=0 | PASS
+
+Binary truth table: 16/16 PASS
+Targeted validation: 5/5 PASS
+Evidence scope: Python functional model; not an HDL simulator or hardware test.
