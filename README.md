@@ -1,5 +1,5 @@
 # Task 01 - Specify Logic
-VLSI Design Internship | SWYNEX Technologies | Curriculum V2
+VLSI Design Internship | SWYNEX Technologies 
 
 ## Objective
 Specify the Boolean function, exhaustive truth table, clock/reset assumptions and reproducible validation for a simulated digital controller using the supplied fictional practice dataset.
